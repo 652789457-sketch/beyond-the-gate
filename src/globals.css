@@ -1,0 +1,322 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../vendor/shadcn-tailwind-4.13.0.css";
+@import "./styles/tokens.css";
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-gutter-stable {
+  scrollbar-gutter: stable;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--site-font);
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
+  --spacing: calc(0.25rem * var(--site-space));
+  --text-xs: calc(0.75rem * var(--site-type));
+  --text-sm: calc(0.875rem * var(--site-type));
+  --text-base: calc(1rem * var(--site-type));
+  --text-lg: calc(1.125rem * var(--site-type));
+  --text-xl: calc(1.25rem * var(--site-type));
+  --text-2xl: calc(1.5rem * var(--site-type));
+  --text-3xl: calc(1.875rem * var(--site-type));
+  --text-4xl: calc(2.25rem * var(--site-type));
+  --text-5xl: calc(3rem * var(--site-type));
+  --text-6xl: calc(3.75rem * var(--site-type));
+  --default-transition-duration: calc(150ms * var(--site-motion));
+}
+
+:root {
+  color-scheme: light;
+  --background: var(--site-bg);
+  --foreground: var(--site-fg);
+  --card: var(--bg-elev);
+  --card-foreground: var(--text);
+  --popover: var(--bg-elev);
+  --popover-foreground: var(--text);
+  --primary: var(--site-accent);
+  --primary-foreground: var(--site-on-accent);
+  --secondary: var(--bg-raise);
+  --secondary-foreground: var(--text);
+  --muted: var(--bg-raise);
+  --muted-foreground: var(--site-muted);
+  --accent: var(--bg-raise);
+  --accent-foreground: var(--text);
+  --destructive: var(--red);
+  --border: var(--site-border);
+  --input: var(--site-border);
+  --ring: var(--brand-1);
+  --chart-1: var(--brand-1);
+  --chart-2: var(--brand-2);
+  --chart-3: var(--gold);
+  --chart-4: var(--green);
+  --chart-5: var(--yellow);
+  --chart-6: var(--red);
+  --radius: var(--site-radius);
+  --sidebar: var(--bg-elev);
+  --sidebar-foreground: var(--text);
+  --sidebar-primary: var(--brand-1);
+  --sidebar-primary-foreground: var(--site-on-accent);
+  --sidebar-accent: var(--bg-raise);
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brand-1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--site-bg);
+  color: var(--site-fg);
+  font-family: var(--site-font);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.35);
+}
+
+/* 滚动条使用本站视觉语言 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--bg-base);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 8px;
+  border: 2px solid var(--bg-base);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-1);
+}
+
+@layer components {
+  /* 首屏以下的长内容跳过离屏布局/绘制（保留占位尺寸防 CLS；不支持的浏览器自动回退） */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 480px;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-on {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* cv-auto 子树离屏时整段跳过绘制；若再叠 IO 淡入，滚动到位后要等「渲染+观察+过渡」
+     三重门槛才看见内容。这里让离屏段一次性整段显现，入场动画只留给首屏可见段。 */
+  .cv-auto .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .step-enter {
+    animation: step-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* 玻璃卡片：半透明白 + 冷蓝投影 + 顶部高光，让底色光斑透出来 */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: var(--site-radius);
+    box-shadow: var(--sheen), var(--shadow-card);
+  }
+  /* 移动端不做全屏模糊（弱 GPU 上合成开销会推迟 LCP）：改用更高不透明白，仍是磨砂玻璃观感 */
+  @media (min-width: 768px) {
+    @supports (backdrop-filter: blur(1px)) {
+      .glass {
+        backdrop-filter: blur(var(--card-blur)) saturate(1.35);
+      }
+    }
+  }
+  @media (max-width: 767px) {
+    .glass {
+      background: var(--glass-mobile);
+    }
+    .bg-noise {
+      display: none;
+    }
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      background: var(--bg-elev);
+    }
+  }
+  /* 背景极光缓慢漂移：只动 transform，合成层开销恒定 */
+  .aurora {
+    animation: aurora-drift 28s ease-in-out infinite;
+  }
+  @keyframes aurora-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(2.5%, -2%, 0) scale(1.07);
+    }
+  }
+  .grad-title {
+    background: linear-gradient(
+      92deg,
+      var(--brand-1) 0%,
+      var(--brand-mid) 48%,
+      var(--brand-2) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: var(--site-radius);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--site-on-accent);
+    background: linear-gradient(92deg, var(--brand-1), var(--brand-2));
+    box-shadow: var(--shadow-cta);
+    transition:
+      transform calc(120ms * var(--site-motion)) ease,
+      box-shadow calc(200ms * var(--site-motion)) ease,
+      filter calc(150ms * var(--site-motion)) ease;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.07);
+    box-shadow: var(--hover-glow);
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: var(--site-radius);
+    border: 1px solid var(--line);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--glass);
+    box-shadow: var(--sheen);
+    transition:
+      border-color calc(150ms * var(--site-motion)) ease,
+      background-color calc(150ms * var(--site-motion)) ease,
+      transform calc(120ms * var(--site-motion)) ease;
+  }
+  .btn-ghost:hover {
+    border-color: var(--brand-1);
+    background: var(--glass-strong);
+  }
+  .btn-ghost:active {
+    transform: scale(0.98);
+  }
+}
+
+@layer base {
+  button,
+  a {
+    transition-duration: calc(150ms * var(--site-motion));
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-1);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}

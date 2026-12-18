@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["functions", "dev", "src/shared"],
+  "exclude": ["node_modules", "dist", "functions/index.ts"]
+}

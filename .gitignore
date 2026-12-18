@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-function/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+.qoder-sites/
+.qoder-sites.json
